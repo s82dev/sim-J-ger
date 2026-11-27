@@ -310,7 +310,9 @@
       border: 1px solid var(--border-color);
       border-radius: 12px;
       padding: 20px;
-      max-width: 420px;
+      max-width: 480px;
+      max-height: 85vh;
+      overflow-y: auto;
       width: 100%;
       box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6);
     }
@@ -347,11 +349,11 @@
     .legal-list {
       margin: 0 0 14px 16px;
       color: var(--text-secondary);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .legal-list li {
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
   </style>
 </head>
@@ -387,10 +389,10 @@
     <div class="modal-card">
       <h3 id="legalTitle">⚖️ Rechtlicher Hinweis & Haftungsausschluss</h3>
       <ul class="legal-list">
-        <li id="legalPoint1">1. Eigenverantwortung: Die Nutzung dieses Such- und Beschaffungsservices erfolgt vollständig auf eigene Verantwortung.</li>
-        <li id="legalPoint2">2. Verantwortungsbewusste Nutzung: Es werden ausschließlich originalverpackte, unregistrierte Prepaid-Starterpakete beschafft. Die gesetzliche Identitätsprüfung (§ 172 TKG) erfolgt zwingend durch den Käufer selbst.</li>
-        <li id="legalPoint3">3. Kein Garantieanspruch: Da lokale Einzelhandelsbestände schwanken, besteht kein Rechtsanspruch auf sofortige Verfügbarkeit bestimmter Zahlenfolgen.</li>
-        <li id="legalPoint4">4. KI-generierte Inhalte: Teile der Texte und Struktur dieser Webseite wurden mit Unterstützung künstlicher Intelligenz erstellt.</li>
+        <li id="legalPoint1">1. All sales are final & Eigenverantwortung: Abgeschlossene Aufträge sind verbindlich; die Nutzung erfolgt auf eigene Verantwortung (§ 311 Abs. 1, § 312g Abs. 2 Nr. 1 BGB). Unregistrierte Starterpakete müssen vom Käufer selbst aktiviert werden (§ 172 TKG).</li>
+        <li id="legalPoint2">2. Storno nach Kauf oder Suche (7 € Aufwand + Tarifkosten): Wird ein Auftrag nach Beginn der Suche oder nach Kauf des Starterpakets storniert, fallen mindestens 7 € Aufwands-/Stornopauschale sowie die vollen Tarifkosten/Kassenbonbeträge an (§ 648 BGB, § 280 Abs. 1 BGB).</li>
+        <li id="legalPoint3">3. Nichtbezahlung & rechtliches Vorgehen: Bei ausbleibender Zahlung nach Fälligkeit tritt Verzug ein; Mahnkosten, Verzugszinsen sowie rechtliche Schritte / Inkasso gehen zulasten des Käufers (§ 280 Abs. 1, 2, § 286, § 288, § 249 BGB).</li>
+        <li id="legalPoint4">4. Steuern & KI-Hinweis: Gesetzliche Steuern (z. B. Umsatzsteuer nach UStG bzw. Kleinunternehmerregelung § 19 UStG / § 15 EStG) werden erhoben bzw. ausgewiesen, soweit anwendbar. Keine Gewährleistung; Teile der Inhalte wurden KI-gestützt erstellt (§ 276, § 305c BGB).</li>
       </ul>
       <button id="legalCloseBtn" class="btn" onclick="document.getElementById('legalModal').style.display='none'">✅ Verstanden & Schließen</button>
     </div>
@@ -572,10 +574,10 @@
         cookieAcceptBtn: "✅ Akzeptieren",
         cookieDeclineBtn: "❌ Ablehnen",
         legalTitle: "⚖️ Rechtlicher Hinweis & Haftungsausschluss",
-        legalPoint1: "1. Eigenverantwortung: Die Nutzung dieses Such- und Beschaffungsservices erfolgt vollständig auf eigene Verantwortung.",
-        legalPoint2: "2. Verantwortungsbewusste Nutzung: Es werden ausschließlich originalverpackte, unregistrierte Prepaid-Starterpakete beschafft. Die gesetzliche Identitätsprüfung (§ 172 TKG) erfolgt zwingend durch den Käufer selbst.",
-        legalPoint3: "3. Kein Garantieanspruch: Da lokale Einzelhandelsbestände schwanken, besteht kein Rechtsanspruch auf sofortige Verfügbarkeit bestimmter Zahlenfolgen.",
-        legalPoint4: "4. KI-generierte Inhalte: Teile der Texte und Struktur dieser Webseite wurden mit Unterstützung künstlicher Intelligenz erstellt.",
+        legalPoint1: "1. All sales are final & Eigenverantwortung: Abgeschlossene Aufträge sind verbindlich; die Nutzung erfolgt auf eigene Verantwortung (§ 311 Abs. 1, § 312g Abs. 2 Nr. 1 BGB). Unregistrierte Starterpakete müssen vom Käufer selbst aktiviert werden (§ 172 TKG).",
+        legalPoint2: "2. Storno nach Kauf oder Suche (7 € Aufwand + Tarifkosten): Wird ein Auftrag nach Beginn der Suche oder nach Kauf des Starterpakets storniert, fallen mindestens 7 € Aufwands-/Stornopauschale sowie die vollen Tarifkosten/Kassenbonbeträge an (§ 648 BGB, § 280 Abs. 1 BGB).",
+        legalPoint3: "3. Nichtbezahlung & rechtliches Vorgehen: Bei ausbleibender Zahlung nach Fälligkeit tritt Verzug ein; Mahnkosten, Verzugszinsen sowie rechtliche Schritte / Inkasso gehen zulasten des Käufers (§ 280 Abs. 1, 2, § 286, § 288, § 249 BGB).",
+        legalPoint4: "4. Steuern & KI-Hinweis: Gesetzliche Steuern (z. B. Umsatzsteuer nach UStG bzw. Kleinunternehmerregelung § 19 UStG / § 15 EStG) werden erhoben bzw. ausgewiesen, soweit anwendbar. Keine Gewährleistung; Teile der Inhalte wurden KI-gestützt erstellt (§ 276, § 305c BGB).",
         legalCloseBtn: "✅ Verstanden & Schließen",
         headerTitle: "📱 VIP-SIM Suchservice & Concierge",
         headerSubtitle: "Wunschnummern auf Auftrag – 100 % ungeöffnet & unregistriert aus dem Einzelhandel.",
@@ -632,10 +634,10 @@
         cookieAcceptBtn: "✅ Accept",
         cookieDeclineBtn: "❌ Decline",
         legalTitle: "⚖️ Legal Notice & Disclaimer",
-        legalPoint1: "1. Personal Responsibility: Use of this search and procurement service is entirely at your own risk.",
-        legalPoint2: "2. Responsible Use: Only factory-sealed, unregistered prepaid starter packs are sourced. Mandatory ID verification (§ 172 TKG) must be completed by the buyer.",
-        legalPoint3: "3. No Guarantee: Because local retail inventory fluctuates, there is no legal claim to immediate availability of specific number patterns.",
-        legalPoint4: "4. AI-Generated Content: Parts of the text and structure of this website were created with the assistance of artificial intelligence.",
+        legalPoint1: "1. All sales are final & personal responsibility: Completed orders are binding; use is at your own risk (§ 311 Abs. 1, § 312g Abs. 2 Nr. 1 BGB). Unregistered starter packs must be activated by the buyer (§ 172 TKG).",
+        legalPoint2: "2. Cancellation after purchase or search (€7 fee + tariff costs): If an order is cancelled after search starts or after purchasing the starter pack, at least a €7 handling/cancellation fee plus full tariff/receipt costs apply (§ 648 BGB, § 280 Abs. 1 BGB).",
+        legalPoint3: "3. Non-payment & legal action: Late payment after due date triggers default; reminder fees, statutory default interest, and legal/collection actions are borne by the buyer (§ 280 Abs. 1, 2, § 286, § 288, § 249 BGB).",
+        legalPoint4: "4. Taxes & AI notice: Applicable taxes (e.g., VAT under UStG or small-business rule § 19 UStG / § 15 EStG) apply where relevant. No warranty; parts of the content were created with AI assistance (§ 276, § 305c BGB).",
         legalCloseBtn: "✅ Understood & Close",
         headerTitle: "📱 VIP-SIM Search Service & Concierge",
         headerSubtitle: "Custom phone numbers on request – 100% sealed & unregistered retail starter packs.",
@@ -692,10 +694,10 @@
         cookieAcceptBtn: "✅ Aceptar",
         cookieDeclineBtn: "❌ Rechazar",
         legalTitle: "⚖️ Aviso Legal y Exención de Responsabilidad",
-        legalPoint1: "1. Responsabilidad propia: El uso de este servicio de búsqueda y adquisición se realiza bajo tu propia responsabilidad.",
-        legalPoint2: "2. Uso responsable: Solo se adquieren paquetes prepago sellados y sin registrar. La verificación de identidad obligatoria (§ 172 TKG) la realiza el propio comprador.",
-        legalPoint3: "3. Sin garantía: Dado que el inventario local varía, no existe derecho legal a la disponibilidad inmediata de combinaciones específicas.",
-        legalPoint4: "4. Contenido generado por IA: Partes de los textos y la estructura de esta web fueron creadas con ayuda de inteligencia artificial.",
+        legalPoint1: "1. All sales are final y responsabilidad propia: Los encargos confirmados son vinculantes; el uso es bajo tu propia responsabilidad (§ 311 Abs. 1, § 312g Abs. 2 Nr. 1 BGB). La activación de tarjetas sin registrar corresponde al comprador (§ 172 TKG).",
+        legalPoint2: "2. Cancelación tras compra o búsqueda (7 € cargo + costes de tarifa): Si se cancela tras iniciar la búsqueda o comprar el paquete, se aplican al menos 7 € de gestión/cancelación más los costes de tarifa/ticket (§ 648 BGB, § 280 Abs. 1 BGB).",
+        legalPoint3: "3. Impago y vía legal: La falta de pago tras el vencimiento genera mora; gastos de reclamación, intereses de demora y acciones legales/cobro corren a cargo del comprador (§ 280 Abs. 1, 2, § 286, § 288, § 249 BGB).",
+        legalPoint4: "4. Impuestos y aviso de IA: Se aplican los impuestos legales correspondientes (p. ej. IVA según UStG o régimen de pequeños empresarios § 19 UStG / § 15 EStG). Sin garantía; partes del contenido se crearon con ayuda de IA (§ 276, § 305c BGB).",
         legalCloseBtn: "✅ Entendido y Cerrar",
         headerTitle: "📱 Servicio de Búsqueda VIP-SIM y Concierge",
         headerSubtitle: "Números personalizados por encargo – 100 % sellados y sin registrar en tiendas.",
