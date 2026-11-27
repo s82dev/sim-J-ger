@@ -165,18 +165,24 @@
       white-space: nowrap;
     }
 
-    .card-short {
+    .card-info {
       color: var(--text-secondary);
       font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+
+    .example-box {
+      background-color: var(--bg-color);
+      border: 1px dashed var(--border-color);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: var(--accent-color);
       margin-bottom: 12px;
     }
 
-    /* Card Action Buttons (Info + Order) */
-    .card-actions {
-      display: flex;
-      gap: 8px;
-    }
-
+    /* Card Action Button */
     .btn {
       background-color: var(--accent-color);
       color: #0b0e14;
@@ -193,7 +199,7 @@
       justify-content: center;
       gap: 4px;
       transition: background-color 0.15s, transform 0.1s;
-      flex: 1;
+      width: 100%;
     }
 
     .btn:hover {
@@ -321,23 +327,6 @@
       margin-bottom: 14px;
     }
 
-    .example-box {
-      background-color: var(--bg-color);
-      border: 1px dashed var(--border-color);
-      border-radius: 6px;
-      padding: 8px 10px;
-      font-family: monospace;
-      font-size: 0.86rem;
-      color: var(--accent-color);
-      margin-bottom: 14px;
-    }
-
-    .modal-buttons {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
     .lang-buttons {
       display: flex;
       flex-direction: column;
@@ -366,20 +355,6 @@
         <button class="btn" onclick="selectLanguageFromModal('de')">🇩🇪 Deutsch</button>
         <button class="btn" onclick="selectLanguageFromModal('en')">🇬🇧 English</button>
         <button class="btn" onclick="selectLanguageFromModal('es')">🇪🇸 Español</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- LEVEL INFO MODAL -->
-  <div id="levelInfoModal" class="modal-overlay" onclick="if(event.target===this) this.style.display='none'">
-    <div class="modal-card">
-      <h3 id="infoModalTitle">ℹ️ Level Details</h3>
-      <p id="infoModalPrice" style="color: var(--accent-color); font-weight: 700; margin-bottom: 6px;"></p>
-      <p id="infoModalDesc"></p>
-      <div class="example-box" id="infoModalEx"></div>
-      <div class="modal-buttons">
-        <button id="infoModalOrderBtn" class="btn" onclick="orderFromInfoModal()">🛒 Order</button>
-        <button id="infoModalCloseBtn" class="btn btn-secondary" onclick="document.getElementById('levelInfoModal').style.display='none'">✖️ Schließen</button>
       </div>
     </div>
   </div>
@@ -419,97 +394,87 @@
       ℹ️ Preismodell: Immer die gewählte Aufwandspauschale (Level 1–5) + regulärer Tarifpreis der ungeöffneten Prepaid-SIM laut Kassenbon. Aktivierung erfolgt selbst durch den Käufer.
     </div>
 
-    <!-- Main Section: Compact Levels Grid -->
+    <!-- Main Section: Compact Levels Grid with Direct Info -->
     <h2 id="levelsHeading">🏆 Such-Levels (+ Tarifpreis)</h2>
     <div class="grid">
       <!-- Level 1 -->
       <div class="card">
         <div>
           <div class="card-top">
-            <span class="level-title" id="lv1Title">🥉 Level 1</span>
+            <span class="level-title" id="lv1Title">🥉 Level 1 – Clean</span>
             <div class="price-stack">
               <span class="price-badge" id="lv1Price">10 € Aufwand</span>
               <span class="tariff-note" id="lv1Tariff">+ Tarifpreis</span>
             </div>
           </div>
-          <p class="card-short" id="lv1Short">Saubere, gut merkbare Zahlenfolge</p>
+          <p class="card-info" id="lv1Info">Saubere, gut merkbare Zahlenfolge ohne wirre Sprünge. Ideal als Zweit- oder Business-Nummer.</p>
+          <div class="example-box" id="lv1Ex">Bsp: 0157 34 50 60 70</div>
         </div>
-        <div class="card-actions">
-          <button class="btn btn-secondary" id="lv1InfoBtn" onclick="openLevelInfo(1)">ℹ️ Info</button>
-          <button class="btn" id="lv1OrderBtn" onclick="selectLevelForm(1)">🛒 Order</button>
-        </div>
+        <button class="btn" id="lv1OrderBtn" onclick="selectLevelForm(1)">🛒 Order</button>
       </div>
 
       <!-- Level 2 -->
       <div class="card">
         <div>
           <div class="card-top">
-            <span class="level-title" id="lv2Title">🥈 Level 2</span>
+            <span class="level-title" id="lv2Title">🥈 Level 2 – Rhythm</span>
             <div class="price-stack">
               <span class="price-badge" id="lv2Price">35 € Aufwand</span>
               <span class="tariff-note" id="lv2Tariff">+ Tarifpreis</span>
             </div>
           </div>
-          <p class="card-short" id="lv2Short">Doppelblöcke & glatte Zehnerschritte</p>
+          <p class="card-info" id="lv2Info">Doppelblöcke (AABB), glatte Zehnerschritte oder symmetrische Endungen mit hohem Wiedererkennungswert.</p>
+          <div class="example-box" id="lv2Ex">Bsp: 0176 44 88 22 90</div>
         </div>
-        <div class="card-actions">
-          <button class="btn btn-secondary" id="lv2InfoBtn" onclick="openLevelInfo(2)">ℹ️ Info</button>
-          <button class="btn" id="lv2OrderBtn" onclick="selectLevelForm(2)">🛒 Order</button>
-        </div>
+        <button class="btn" id="lv2OrderBtn" onclick="selectLevelForm(2)">🛒 Order</button>
       </div>
 
       <!-- Level 3 -->
       <div class="card">
         <div>
           <div class="card-top">
-            <span class="level-title" id="lv3Title">🥇 Level 3</span>
+            <span class="level-title" id="lv3Title">🥇 Level 3 – Rare</span>
             <div class="price-stack">
               <span class="price-badge" id="lv3Price">120 € Aufwand</span>
               <span class="tariff-note" id="lv3Tariff">+ Tarifpreis</span>
             </div>
           </div>
-          <p class="card-short" id="lv3Short">Dreierblöcke & aufsteigende Reihen</p>
+          <p class="card-info" id="lv3Info">Dreierblöcke, aufsteigende Reihen (12345) oder maximal 3 verschiedene Ziffern in der gesamten Nummer.</p>
+          <div class="example-box" id="lv3Ex">Bsp: 0176 777 456 77</div>
         </div>
-        <div class="card-actions">
-          <button class="btn btn-secondary" id="lv3InfoBtn" onclick="openLevelInfo(3)">ℹ️ Info</button>
-          <button class="btn" id="lv3OrderBtn" onclick="selectLevelForm(3)">🛒 Order</button>
-        </div>
+        <button class="btn" id="lv3OrderBtn" onclick="selectLevelForm(3)">🛒 Order</button>
       </div>
 
       <!-- Level 4 -->
       <div class="card">
         <div>
           <div class="card-top">
-            <span class="level-title" id="lv4Title">💎 Level 4</span>
+            <span class="level-title" id="lv4Title">💎 Level 4 – Ultra</span>
             <div class="price-stack">
               <span class="price-badge" id="lv4Price">650 € Aufwand</span>
               <span class="tariff-note" id="lv4Tariff">+ Tarifpreis</span>
             </div>
           </div>
-          <p class="card-short" id="lv4Short">Viererblöcke & exakte Spiegelzahlen</p>
+          <p class="card-info" id="lv4Info">Vierer-Schnapszahlen, exakte Spiegelzahlen (Palindrome) oder extrem seltene 2-Ziffern-Kombinationen.</p>
+          <div class="example-box" id="lv4Ex">Bsp: 0172 8888 2222</div>
         </div>
-        <div class="card-actions">
-          <button class="btn btn-secondary" id="lv4InfoBtn" onclick="openLevelInfo(4)">ℹ️ Info</button>
-          <button class="btn" id="lv4OrderBtn" onclick="selectLevelForm(4)">🛒 Order</button>
-        </div>
+        <button class="btn" id="lv4OrderBtn" onclick="selectLevelForm(4)">🛒 Order</button>
       </div>
 
       <!-- Level 5 -->
       <div class="card">
         <div>
           <div class="card-top">
-            <span class="level-title" id="lv5Title">👑 Level 5</span>
+            <span class="level-title" id="lv5Title">👑 Level 5 – Legend</span>
             <div class="price-stack">
               <span class="price-badge" id="lv5Price">3.000 € Aufwand</span>
               <span class="tariff-note" id="lv5Tariff">+ Tarifpreis</span>
             </div>
           </div>
-          <p class="card-short" id="lv5Short">Fünfer-/Sechser-Blöcke & Unikate</p>
+          <p class="card-info" id="lv5Info">Monatelange Suche nach Fünfer-/Sechser-Blöcken oder absoluten Unikaten mit Top-Vorwahl.</p>
+          <div class="example-box" id="lv5Ex">Bsp: 0171 0000 007</div>
         </div>
-        <div class="card-actions">
-          <button class="btn btn-secondary" id="lv5InfoBtn" onclick="openLevelInfo(5)">ℹ️ Info</button>
-          <button class="btn" id="lv5OrderBtn" onclick="selectLevelForm(5)">🛒 Order</button>
-        </div>
+        <button class="btn" id="lv5OrderBtn" onclick="selectLevelForm(5)">🛒 Order</button>
       </div>
     </div>
 
@@ -566,7 +531,6 @@
   <script>
     let currentLang = "de";
     let activeLevel = 1;
-    let activeInfoLevel = 1;
 
     // Eigene Google-Forms-URLs pro Stufe (1 bis 5)
     const levelFormUrls = {
@@ -589,67 +553,39 @@
         headerSubtitle: "Wunschnummern auf Auftrag – 100 % ungeöffnet & unregistriert aus dem Einzelhandel.",
         infoBanner: "ℹ️ Preismodell: Immer die gewählte Aufwandspauschale (Level 1–5) + regulärer Tarifpreis der ungeöffneten Prepaid-SIM laut Kassenbon. Aktivierung erfolgt selbst durch den Käufer.",
         levelsHeading: "🏆 Such-Levels (+ Tarifpreis)",
-        lv1Title: "🥉 Level 1",
+        lv1Title: "🥉 Level 1 – Clean",
         lv1Price: "10 € Aufwand",
         lv1Tariff: "+ Tarifpreis",
-        lv1Short: "Saubere, gut merkbare Zahlenfolge",
-        lv2Title: "🥈 Level 2",
+        lv1Info: "Saubere, gut merkbare Zahlenfolge ohne wirre Sprünge. Ideal als Zweit- oder Business-Nummer.",
+        lv1Ex: "Bsp: 0157 34 50 60 70",
+        lv2Title: "🥈 Level 2 – Rhythm",
         lv2Price: "35 € Aufwand",
         lv2Tariff: "+ Tarifpreis",
-        lv2Short: "Doppelblöcke & glatte Zehnerschritte",
-        lv3Title: "🥇 Level 3",
+        lv2Info: "Doppelblöcke (AABB), glatte Zehnerschritte oder symmetrische Endungen mit hohem Wiedererkennungswert.",
+        lv2Ex: "Bsp: 0176 44 88 22 90",
+        lv3Title: "🥇 Level 3 – Rare",
         lv3Price: "120 € Aufwand",
         lv3Tariff: "+ Tarifpreis",
-        lv3Short: "Dreierblöcke & aufsteigende Reihen",
-        lv4Title: "💎 Level 4",
+        lv3Info: "Dreierblöcke, aufsteigende Reihen (12345) oder maximal 3 verschiedene Ziffern in der gesamten Nummer.",
+        lv3Ex: "Bsp: 0176 777 456 77",
+        lv4Title: "💎 Level 4 – Ultra",
         lv4Price: "650 € Aufwand",
         lv4Tariff: "+ Tarifpreis",
-        lv4Short: "Viererblöcke & exakte Spiegelzahlen",
-        lv5Title: "👑 Level 5",
+        lv4Info: "Vierer-Schnapszahlen, exakte Spiegelzahlen (Palindrome) oder extrem seltene 2-Ziffern-Kombinationen.",
+        lv4Ex: "Bsp: 0172 8888 2222",
+        lv5Title: "👑 Level 5 – Legend",
         lv5Price: "3.000 € Aufwand",
         lv5Tariff: "+ Tarifpreis",
-        lv5Short: "Fünfer-/Sechser-Blöcke & Unikate",
-        infoBtnLabel: "ℹ️ Info",
+        lv5Info: "Monatelange Suche nach Fünfer-/Sechser-Blöcken oder absoluten Unikaten mit Top-Vorwahl.",
+        lv5Ex: "Bsp: 0171 0000 007",
         orderBtnLabel: "🛒 Order",
-        infoModalOrderBtn: "🛒 Jetzt bestellen",
-        infoModalCloseBtn: "✖️ Schließen",
         selectedPrefix: "Ausgewählt",
-        levelsInfo: {
-          1: {
-            title: "🥉 Level 1 – Clean",
-            price: "10 € Aufwand + Tarifpreis (SIM-Kassenbon)",
-            tierLabel: "Level 1 (10 € Aufwand + Tarifpreis)",
-            desc: "Saubere, gut merkbare Zahlenfolge ohne wirre Sprünge. Ideal als ordentliche Zweit- oder Business-Nummer.",
-            ex: "Beispiel: 0157 34 50 60 70"
-          },
-          2: {
-            title: "🥈 Level 2 – Rhythm",
-            price: "35 € Aufwand + Tarifpreis (SIM-Kassenbon)",
-            tierLabel: "Level 2 (35 € Aufwand + Tarifpreis)",
-            desc: "Doppelblöcke (AABB), glatte Zehnerschritte oder symmetrische Endungen mit hohem Wiedererkennungswert.",
-            ex: "Beispiel: 0176 44 88 22 90"
-          },
-          3: {
-            title: "🥇 Level 3 – Rare",
-            price: "120 € Aufwand + Tarifpreis (SIM-Kassenbon)",
-            tierLabel: "Level 3 (120 € Aufwand + Tarifpreis)",
-            desc: "Dreierblöcke, aufsteigende Reihen (12345) oder maximal 3 verschiedene Ziffern in der gesamten Rufnummer.",
-            ex: "Beispiel: 0176 777 456 77"
-          },
-          4: {
-            title: "💎 Level 4 – Ultra",
-            price: "650 € Aufwand + Tarifpreis (SIM-Kassenbon)",
-            tierLabel: "Level 4 (650 € Aufwand + Tarifpreis)",
-            desc: "Vierer-Schnapszahlen, exakte Spiegelzahlen (Palindrome) oder extrem seltene 2-Ziffern-Kombinationen.",
-            ex: "Beispiel: 0172 8888 2222"
-          },
-          5: {
-            title: "👑 Level 5 – Legend",
-            price: "3.000 € Aufwand + Tarifpreis (SIM-Kassenbon)",
-            tierLabel: "Level 5 (3.000 € Aufwand + Tarifpreis)",
-            desc: "Monatelange deutschlandweite Suche nach Fünfer-/Sechser-Blöcken oder absoluten Unikaten mit Top-Vorwahl.",
-            ex: "Beispiel: 0171 0000 007"
-          }
+        tierLabels: {
+          1: "Level 1 (10 € Aufwand + Tarifpreis)",
+          2: "Level 2 (35 € Aufwand + Tarifpreis)",
+          3: "Level 3 (120 € Aufwand + Tarifpreis)",
+          4: "Level 4 (650 € Aufwand + Tarifpreis)",
+          5: "Level 5 (3.000 € Aufwand + Tarifpreis)"
         },
         orderHeading: "📝 Suchauftrag per Google Formular",
         orderSubtext: "Klicke bei einem Level auf Order, um das passende Formular für diese Preisstufe zu laden.",
@@ -673,67 +609,39 @@
         headerSubtitle: "Custom phone numbers on request – 100% sealed & unregistered retail starter packs.",
         infoBanner: "ℹ️ Pricing model: Always the selected service fee (Level 1–5) + regular retail tariff price of the sealed prepaid SIM receipt. Activation is done by the buyer.",
         levelsHeading: "🏆 Search Levels (+ Tariff Price)",
-        lv1Title: "🥉 Level 1",
+        lv1Title: "🥉 Level 1 – Clean",
         lv1Price: "€10 Fee",
         lv1Tariff: "+ Tariff Price",
-        lv1Short: "Clean, easy-to-remember digits",
-        lv2Title: "🥈 Level 2",
+        lv1Info: "Clean, easy-to-remember digit sequence without messy jumps. Ideal as a secondary or business number.",
+        lv1Ex: "Ex: 0157 34 50 60 70",
+        lv2Title: "🥈 Level 2 – Rhythm",
         lv2Price: "€35 Fee",
         lv2Tariff: "+ Tariff Price",
-        lv2Short: "Double blocks & smooth steps",
-        lv3Title: "🥇 Level 3",
+        lv2Info: "Double blocks (AABB), smooth tens steps, or symmetrical endings with strong memorability.",
+        lv2Ex: "Ex: 0176 44 88 22 90",
+        lv3Title: "🥇 Level 3 – Rare",
         lv3Price: "€120 Fee",
         lv3Tariff: "+ Tariff Price",
-        lv3Short: "Triple blocks & sequences",
-        lv4Title: "💎 Level 4",
+        lv3Info: "Triple blocks, ascending sequences (12345), or a maximum of 3 distinct digits across the entire number.",
+        lv3Ex: "Ex: 0176 777 456 77",
+        lv4Title: "💎 Level 4 – Ultra",
         lv4Price: "€650 Fee",
         lv4Tariff: "+ Tariff Price",
-        lv4Short: "Quadruple digits & mirrors",
-        lv5Title: "👑 Level 5",
+        lv4Info: "Quadruple repeating digits, exact mirror numbers (palindromes), or ultra-rare 2-digit combinations.",
+        lv4Ex: "Ex: 0172 8888 2222",
+        lv5Title: "👑 Level 5 – Legend",
         lv5Price: "€3,000 Fee",
         lv5Tariff: "+ Tariff Price",
-        lv5Short: "5/6-digit blocks & one-of-a-kind",
-        infoBtnLabel: "ℹ️ Info",
+        lv5Info: "Months-long search for 5- or 6-digit blocks or absolute one-of-a-kind numbers with top prefixes.",
+        lv5Ex: "Ex: 0171 0000 007",
         orderBtnLabel: "🛒 Order",
-        infoModalOrderBtn: "🛒 Order Now",
-        infoModalCloseBtn: "✖️ Close",
         selectedPrefix: "Selected",
-        levelsInfo: {
-          1: {
-            title: "🥉 Level 1 – Clean",
-            price: "€10 Service Fee + Tariff Price (SIM Receipt)",
-            tierLabel: "Level 1 (€10 Fee + Tariff Price)",
-            desc: "Clean, easy-to-remember digit sequence without messy jumps. Ideal as a neat secondary or business number.",
-            ex: "Example: 0157 34 50 60 70"
-          },
-          2: {
-            title: "🥈 Level 2 – Rhythm",
-            price: "€35 Service Fee + Tariff Price (SIM Receipt)",
-            tierLabel: "Level 2 (€35 Fee + Tariff Price)",
-            desc: "Double blocks (AABB), smooth tens steps, or symmetrical endings with strong memorability.",
-            ex: "Example: 0176 44 88 22 90"
-          },
-          3: {
-            title: "🥇 Level 3 – Rare",
-            price: "€120 Service Fee + Tariff Price (SIM Receipt)",
-            tierLabel: "Level 3 (€120 Fee + Tariff Price)",
-            desc: "Triple blocks, ascending sequences (12345), or a maximum of 3 distinct digits across the entire number.",
-            ex: "Example: 0176 777 456 77"
-          },
-          4: {
-            title: "💎 Level 4 – Ultra",
-            price: "€650 Service Fee + Tariff Price (SIM Receipt)",
-            tierLabel: "Level 4 (€650 Fee + Tariff Price)",
-            desc: "Quadruple repeating digits, exact mirror numbers (palindromes), or ultra-rare 2-digit combinations.",
-            ex: "Example: 0172 8888 2222"
-          },
-          5: {
-            title: "👑 Level 5 – Legend",
-            price: "€3,000 Service Fee + Tariff Price (SIM Receipt)",
-            tierLabel: "Level 5 (€3,000 Fee + Tariff Price)",
-            desc: "Months-long nationwide search for 5- or 6-digit blocks or absolute one-of-a-kind numbers with top prefixes.",
-            ex: "Example: 0171 0000 007"
-          }
+        tierLabels: {
+          1: "Level 1 (€10 Fee + Tariff Price)",
+          2: "Level 2 (€35 Fee + Tariff Price)",
+          3: "Level 3 (€120 Fee + Tariff Price)",
+          4: "Level 4 (€650 Fee + Tariff Price)",
+          5: "Level 5 (€3,000 Fee + Tariff Price)"
         },
         orderHeading: "📝 Search Order via Google Forms",
         orderSubtext: "Click Order on any tier to load the matching form for that price level.",
@@ -757,67 +665,39 @@
         headerSubtitle: "Números personalizados por encargo – 100 % sellados y sin registrar en tiendas.",
         infoBanner: "ℹ️ Precios: Siempre la tarifa de gestión elegida (Nivel 1–5) + precio normal de la tarifa del paquete prepago sellado según ticket. Activación por el comprador.",
         levelsHeading: "🏆 Niveles de Búsqueda (+ Precio Tarifa)",
-        lv1Title: "🥉 Nivel 1",
+        lv1Title: "🥉 Nivel 1 – Clean",
         lv1Price: "10 € Gestión",
         lv1Tariff: "+ Precio Tarifa",
-        lv1Short: "Secuencia limpia y fácil de recordar",
-        lv2Title: "🥈 Nivel 2",
+        lv1Info: "Secuencia limpia y fácil de recordar sin saltos bruscos. Ideal como segundo número o número profesional.",
+        lv1Ex: "Ej: 0157 34 50 60 70",
+        lv2Title: "🥈 Nivel 2 – Rhythm",
         lv2Price: "35 € Gestión",
         lv2Tariff: "+ Precio Tarifa",
-        lv2Short: "Bloques dobles y pasos suaves",
-        lv3Title: "🥇 Nivel 3",
+        lv2Info: "Bloques dobles (AABB), pasos de decenas suaves o terminaciones simétricas muy fáciles de recordar.",
+        lv2Ex: "Ej: 0176 44 88 22 90",
+        lv3Title: "🥇 Nivel 3 – Rare",
         lv3Price: "120 € Gestión",
         lv3Tariff: "+ Precio Tarifa",
-        lv3Short: "Bloques triples y series",
-        lv4Title: "💎 Nivel 4",
+        lv3Info: "Bloques triples, series ascendentes (12345) o un máximo de 3 dígitos diferentes en todo el número.",
+        lv3Ex: "Ej: 0176 777 456 77",
+        lv4Title: "💎 Nivel 4 – Ultra",
         lv4Price: "650 € Gestión",
         lv4Tariff: "+ Precio Tarifa",
-        lv4Short: "Cuatro cifras y números espejo",
-        lv5Title: "👑 Nivel 5",
+        lv4Info: "Cuatro dígitos iguales seguidos, números espejo exactos (palíndromos) o combinaciones de solo 2 cifras.",
+        lv4Ex: "Ej: 0172 8888 2222",
+        lv5Title: "👑 Nivel 5 – Legend",
         lv5Price: "3.000 € Gestión",
         lv5Tariff: "+ Precio Tarifa",
-        lv5Short: "Bloques de 5/6 cifras y piezas únicas",
-        infoBtnLabel: "ℹ️ Info",
+        lv5Info: "Búsqueda intensiva durante meses de bloques de 5 o 6 cifras iguales o piezas únicas con prefijo top.",
+        lv5Ex: "Ej: 0171 0000 007",
         orderBtnLabel: "🛒 Order",
-        infoModalOrderBtn: "🛒 Pedir ahora",
-        infoModalCloseBtn: "✖️ Cerrar",
         selectedPrefix: "Seleccionado",
-        levelsInfo: {
-          1: {
-            title: "🥉 Nivel 1 – Clean",
-            price: "10 € Gestión + Precio Tarifa (Ticket SIM)",
-            tierLabel: "Nivel 1 (10 € Gestión + Precio Tarifa)",
-            desc: "Secuencia limpia y fácil de recordar sin saltos bruscos. Ideal como segundo número o número profesional.",
-            ex: "Ejemplo: 0157 34 50 60 70"
-          },
-          2: {
-            title: "🥈 Nivel 2 – Rhythm",
-            price: "35 € Gestión + Precio Tarifa (Ticket SIM)",
-            tierLabel: "Nivel 2 (35 € Gestión + Precio Tarifa)",
-            desc: "Bloques dobles (AABB), pasos de decenas suaves o terminaciones simétricas muy fáciles de recordar.",
-            ex: "Ejemplo: 0176 44 88 22 90"
-          },
-          3: {
-            title: "🥇 Nivel 3 – Rare",
-            price: "120 € Gestión + Precio Tarifa (Ticket SIM)",
-            tierLabel: "Nivel 3 (120 € Gestión + Precio Tarifa)",
-            desc: "Bloques triples, series ascendentes (12345) o un máximo de 3 dígitos diferentes en todo el número.",
-            ex: "Ejemplo: 0176 777 456 77"
-          },
-          4: {
-            title: "💎 Nivel 4 – Ultra",
-            price: "650 € Gestión + Precio Tarifa (Ticket SIM)",
-            tierLabel: "Nivel 4 (650 € Gestión + Precio Tarifa)",
-            desc: "Cuatro dígitos iguales seguidos, números espejo exactos (palíndromos) o combinaciones de solo 2 cifras.",
-            ex: "Ejemplo: 0172 8888 2222"
-          },
-          5: {
-            title: "👑 Nivel 5 – Legend",
-            price: "3.000 € Gestión + Precio Tarifa (Ticket SIM)",
-            tierLabel: "Nivel 5 (3.000 € Gestión + Precio Tarifa)",
-            desc: "Búsqueda intensiva durante meses de bloques de 5 o 6 cifras iguales o piezas únicas con prefijo top.",
-            ex: "Ejemplo: 0171 0000 007"
-          }
+        tierLabels: {
+          1: "Nivel 1 (10 € Gestión + Precio Tarifa)",
+          2: "Nivel 2 (35 € Gestión + Precio Tarifa)",
+          3: "Nivel 3 (120 € Gestión + Precio Tarifa)",
+          4: "Nivel 4 (650 € Gestión + Precio Tarifa)",
+          5: "Nivel 5 (3.000 € Gestión + Precio Tarifa)"
         },
         orderHeading: "📝 Encargo mediante Google Forms",
         orderSubtext: "Pulsa Order en cualquier nivel para cargar el formulario correspondiente a ese precio.",
@@ -857,12 +737,11 @@
       const textIds = [
         "legalTitle", "legalPoint1", "legalPoint2", "legalPoint3", "legalPoint4", "legalCloseBtn",
         "headerTitle", "headerSubtitle", "infoBanner", "levelsHeading",
-        "lv1Title", "lv1Price", "lv1Tariff", "lv1Short",
-        "lv2Title", "lv2Price", "lv2Tariff", "lv2Short",
-        "lv3Title", "lv3Price", "lv3Tariff", "lv3Short",
-        "lv4Title", "lv4Price", "lv4Tariff", "lv4Short",
-        "lv5Title", "lv5Price", "lv5Tariff", "lv5Short",
-        "infoModalOrderBtn", "infoModalCloseBtn",
+        "lv1Title", "lv1Price", "lv1Tariff", "lv1Info", "lv1Ex",
+        "lv2Title", "lv2Price", "lv2Tariff", "lv2Info", "lv2Ex",
+        "lv3Title", "lv3Price", "lv3Tariff", "lv3Info", "lv3Ex",
+        "lv4Title", "lv4Price", "lv4Tariff", "lv4Info", "lv4Ex",
+        "lv5Title", "lv5Price", "lv5Tariff", "lv5Info", "lv5Ex",
         "orderHeading", "orderSubtext", "orderFallbackText", "orderFallbackLink",
         "feedbackHeading", "feedbackText", "fbFallbackText", "fbFallbackLink",
         "footerPowered", "footerDisclaimerText"
@@ -876,7 +755,6 @@
       });
 
       for (let i = 1; i <= 5; i++) {
-        document.getElementById(`lv${i}InfoBtn`).innerText = t.infoBtnLabel;
         document.getElementById(`lv${i}OrderBtn`).innerText = t.orderBtnLabel;
       }
 
@@ -885,26 +763,10 @@
 
     function updateOrderBadge() {
       const t = translations[currentLang];
-      const tierInfo = t.levelsInfo[activeLevel];
-      if (tierInfo) {
-        document.getElementById("selectedTierBadge").innerText = `${t.selectedPrefix}: ${tierInfo.tierLabel}`;
+      const label = t.tierLabels[activeLevel];
+      if (label) {
+        document.getElementById("selectedTierBadge").innerText = `${t.selectedPrefix}: ${label}`;
       }
-    }
-
-    function openLevelInfo(level) {
-      activeInfoLevel = level;
-      const info = translations[currentLang].levelsInfo[level];
-      if (!info) return;
-      document.getElementById("infoModalTitle").innerText = info.title;
-      document.getElementById("infoModalPrice").innerText = info.price;
-      document.getElementById("infoModalDesc").innerText = info.desc;
-      document.getElementById("infoModalEx").innerText = info.ex;
-      document.getElementById("levelInfoModal").style.display = "flex";
-    }
-
-    function orderFromInfoModal() {
-      document.getElementById("levelInfoModal").style.display = "none";
-      selectLevelForm(activeInfoLevel);
     }
 
     function selectLevelForm(level) {
