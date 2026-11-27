@@ -327,6 +327,17 @@
       margin-bottom: 14px;
     }
 
+    .modal-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .modal-buttons .btn {
+      flex: 1;
+      min-width: 110px;
+    }
+
     .lang-buttons {
       display: flex;
       flex-direction: column;
@@ -345,6 +356,18 @@
   </style>
 </head>
 <body>
+
+  <!-- COOKIE FRAGE MODAL -->
+  <div id="cookieModal" class="modal-overlay">
+    <div class="modal-card">
+      <h3 id="cookieTitle">🍪 Cookies & Speicher</h3>
+      <p id="cookieText">Wir verwenden den lokalen Browserspeicher (LocalStorage), um deine Spracheinstellung zu speichern. Bei „Ablehnen“ wird nichts gespeichert.</p>
+      <div class="modal-buttons">
+        <button id="cookieAcceptBtn" class="btn" onclick="handleCookieChoice(true)">✅ Akzeptieren</button>
+        <button id="cookieDeclineBtn" class="btn btn-secondary" onclick="handleCookieChoice(false)">❌ Ablehnen</button>
+      </div>
+    </div>
+  </div>
 
   <!-- LANGUAGE MODAL -->
   <div id="langModal" class="modal-overlay">
@@ -391,7 +414,7 @@
 
     <!-- Info Banner -->
     <div class="info-box" id="infoBanner">
-      ℹ️ Preismodell: Immer die gewählte Aufwandspauschale (Level 1–5) + regulärer Tarifpreis der ungeöffneten Prepaid-SIM laut Kassenbon. Aktivierung erfolgt selbst durch den Käufer.
+      ℹ️ Hinweis: Aus familiären Gründen werden gerade keine Bestellungen angenommen – voraussichtlich bis zum 2.1.2027. (Preismodell sonst: Aufwandspauschale Level 1–5 + regulärer Tarifpreis laut Kassenbon.)
     </div>
 
     <!-- Main Section: Compact Levels Grid with Direct Info -->
@@ -529,6 +552,7 @@
   </footer>
 
   <script>
+    let cookiesAccepted = false;
     let currentLang = "de";
     let activeLevel = 1;
 
@@ -543,6 +567,10 @@
 
     const translations = {
       de: {
+        cookieTitle: "🍪 Cookies & Speicher",
+        cookieText: "Wir verwenden den lokalen Browserspeicher (LocalStorage), um deine Spracheinstellung zu speichern. Bei „Ablehnen“ wird nichts gespeichert.",
+        cookieAcceptBtn: "✅ Akzeptieren",
+        cookieDeclineBtn: "❌ Ablehnen",
         legalTitle: "⚖️ Rechtlicher Hinweis & Haftungsausschluss",
         legalPoint1: "1. Eigenverantwortung: Die Nutzung dieses Such- und Beschaffungsservices erfolgt vollständig auf eigene Verantwortung.",
         legalPoint2: "2. Verantwortungsbewusste Nutzung: Es werden ausschließlich originalverpackte, unregistrierte Prepaid-Starterpakete beschafft. Die gesetzliche Identitätsprüfung (§ 172 TKG) erfolgt zwingend durch den Käufer selbst.",
@@ -551,7 +579,7 @@
         legalCloseBtn: "✅ Verstanden & Schließen",
         headerTitle: "📱 VIP-SIM Suchservice & Concierge",
         headerSubtitle: "Wunschnummern auf Auftrag – 100 % ungeöffnet & unregistriert aus dem Einzelhandel.",
-        infoBanner: "ℹ️ Preismodell: Immer die gewählte Aufwandspauschale (Level 1–5) + regulärer Tarifpreis der ungeöffneten Prepaid-SIM laut Kassenbon. Aktivierung erfolgt selbst durch den Käufer.",
+        infoBanner: "ℹ️ Hinweis: Aus familiären Gründen werden gerade keine Bestellungen angenommen – voraussichtlich bis zum 2.1.2027. (Preismodell sonst: Aufwandspauschale Level 1–5 + regulärer Tarifpreis laut Kassenbon.)",
         levelsHeading: "🏆 Such-Levels (+ Tarifpreis)",
         lv1Title: "🥉 Level 1 – Clean",
         lv1Price: "10 € Aufwand",
@@ -599,6 +627,10 @@
         footerDisclaimerText: "Nutzung auf eigene Gefahr. Keine Gewährleistung."
       },
       en: {
+        cookieTitle: "🍪 Cookies & Storage",
+        cookieText: "We use local browser storage (LocalStorage) to remember your language setting. If you decline, nothing is stored.",
+        cookieAcceptBtn: "✅ Accept",
+        cookieDeclineBtn: "❌ Decline",
         legalTitle: "⚖️ Legal Notice & Disclaimer",
         legalPoint1: "1. Personal Responsibility: Use of this search and procurement service is entirely at your own risk.",
         legalPoint2: "2. Responsible Use: Only factory-sealed, unregistered prepaid starter packs are sourced. Mandatory ID verification (§ 172 TKG) must be completed by the buyer.",
@@ -607,7 +639,7 @@
         legalCloseBtn: "✅ Understood & Close",
         headerTitle: "📱 VIP-SIM Search Service & Concierge",
         headerSubtitle: "Custom phone numbers on request – 100% sealed & unregistered retail starter packs.",
-        infoBanner: "ℹ️ Pricing model: Always the selected service fee (Level 1–5) + regular retail tariff price of the sealed prepaid SIM receipt. Activation is done by the buyer.",
+        infoBanner: "ℹ️ Notice: Due to family reasons, no orders are currently being accepted – expected until Jan 2, 2027 (2.1.2027). (Standard pricing: Service fee Level 1–5 + regular tariff price on receipt.)",
         levelsHeading: "🏆 Search Levels (+ Tariff Price)",
         lv1Title: "🥉 Level 1 – Clean",
         lv1Price: "€10 Fee",
@@ -655,6 +687,10 @@
         footerDisclaimerText: "Use at your own risk. No warranty."
       },
       es: {
+        cookieTitle: "🍪 Cookies y Almacenamiento",
+        cookieText: "Utilizamos el almacenamiento local del navegador (LocalStorage) para guardar tu idioma. Si rechazas, no se guarda nada.",
+        cookieAcceptBtn: "✅ Aceptar",
+        cookieDeclineBtn: "❌ Rechazar",
         legalTitle: "⚖️ Aviso Legal y Exención de Responsabilidad",
         legalPoint1: "1. Responsabilidad propia: El uso de este servicio de búsqueda y adquisición se realiza bajo tu propia responsabilidad.",
         legalPoint2: "2. Uso responsable: Solo se adquieren paquetes prepago sellados y sin registrar. La verificación de identidad obligatoria (§ 172 TKG) la realiza el propio comprador.",
@@ -663,7 +699,7 @@
         legalCloseBtn: "✅ Entendido y Cerrar",
         headerTitle: "📱 Servicio de Búsqueda VIP-SIM y Concierge",
         headerSubtitle: "Números personalizados por encargo – 100 % sellados y sin registrar en tiendas.",
-        infoBanner: "ℹ️ Precios: Siempre la tarifa de gestión elegida (Nivel 1–5) + precio normal de la tarifa del paquete prepago sellado según ticket. Activación por el comprador.",
+        infoBanner: "ℹ️ Aviso: Por motivos familiares no se aceptan pedidos actualmente – previsiblemente hasta el 2.1.2027. (Precios habituales: Tarifa de gestión Nivel 1–5 + precio normal de tarifa según ticket.)",
         levelsHeading: "🏆 Niveles de Búsqueda (+ Precio Tarifa)",
         lv1Title: "🥉 Nivel 1 – Clean",
         lv1Price: "10 € Gestión",
@@ -713,28 +749,52 @@
     };
 
     window.addEventListener("DOMContentLoaded", () => {
-      const savedLang = localStorage.getItem("preferred_lang");
-      if (savedLang && translations[savedLang]) {
-        changeLanguage(savedLang);
-      } else {
-        document.getElementById("langModal").style.display = "flex";
-      }
       updateOrderBadge();
+      if (localStorage.getItem("cookie_consent") === "accepted") {
+        cookiesAccepted = true;
+        const savedLang = localStorage.getItem("preferred_lang");
+        if (savedLang && translations[savedLang]) {
+          applyLanguage(savedLang, false);
+        }
+      } else {
+        document.getElementById("cookieModal").style.display = "flex";
+      }
     });
+
+    function handleCookieChoice(accepted) {
+      cookiesAccepted = accepted;
+      if (accepted === true) {
+        localStorage.setItem("cookie_consent", "accepted");
+        localStorage.setItem("preferred_lang", currentLang);
+      } else {
+        localStorage.removeItem("cookie_consent");
+        localStorage.removeItem("preferred_lang");
+      }
+      document.getElementById("cookieModal").style.display = "none";
+      document.getElementById("langModal").style.display = "flex";
+    }
 
     function selectLanguageFromModal(lang) {
       document.getElementById("langModal").style.display = "none";
-      changeLanguage(lang);
+      applyLanguage(lang, cookiesAccepted === true);
     }
 
     function changeLanguage(lang) {
+      applyLanguage(lang, cookiesAccepted === true);
+    }
+
+    function applyLanguage(lang, saveToStorage) {
       if (!translations[lang]) return;
       currentLang = lang;
       document.getElementById("languageSelect").value = lang;
-      localStorage.setItem("preferred_lang", lang);
+
+      if (saveToStorage) {
+        localStorage.setItem("preferred_lang", lang);
+      }
 
       const t = translations[lang];
       const textIds = [
+        "cookieTitle", "cookieText", "cookieAcceptBtn", "cookieDeclineBtn",
         "legalTitle", "legalPoint1", "legalPoint2", "legalPoint3", "legalPoint4", "legalCloseBtn",
         "headerTitle", "headerSubtitle", "infoBanner", "levelsHeading",
         "lv1Title", "lv1Price", "lv1Tariff", "lv1Info", "lv1Ex",
