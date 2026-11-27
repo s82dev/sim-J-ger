@@ -94,6 +94,10 @@
       color: var(--text-secondary);
     }
 
+    .info-box p + p {
+      margin-top: 6px;
+    }
+
     /* Section Headings */
     h2 {
       color: var(--accent-color);
@@ -310,7 +314,7 @@
       border: 1px solid var(--border-color);
       border-radius: 12px;
       padding: 20px;
-      max-width: 480px;
+      max-width: 500px;
       max-height: 85vh;
       overflow-y: auto;
       width: 100%;
@@ -389,10 +393,11 @@
     <div class="modal-card">
       <h3 id="legalTitle">⚖️ Rechtlicher Hinweis & Haftungsausschluss</h3>
       <ul class="legal-list">
-        <li id="legalPoint1">1. All sales are final & Eigenverantwortung: Abgeschlossene Aufträge sind verbindlich; die Nutzung erfolgt auf eigene Verantwortung (§ 311 Abs. 1, § 312g Abs. 2 Nr. 1 BGB). Unregistrierte Starterpakete müssen vom Käufer selbst aktiviert werden (§ 172 TKG).</li>
-        <li id="legalPoint2">2. Storno nach Kauf oder Suche (7 € Aufwand + Tarifkosten): Wird ein Auftrag nach Beginn der Suche oder nach Kauf des Starterpakets storniert, fallen mindestens 7 € Aufwands-/Stornopauschale sowie die vollen Tarifkosten/Kassenbonbeträge an (§ 648 BGB, § 280 Abs. 1 BGB).</li>
-        <li id="legalPoint3">3. Nichtbezahlung & rechtliches Vorgehen: Bei ausbleibender Zahlung nach Fälligkeit tritt Verzug ein; Mahnkosten, Verzugszinsen sowie rechtliche Schritte / Inkasso gehen zulasten des Käufers (§ 280 Abs. 1, 2, § 286, § 288, § 249 BGB).</li>
-        <li id="legalPoint4">4. Steuern & KI-Hinweis: Gesetzliche Steuern (z. B. Umsatzsteuer nach UStG bzw. Kleinunternehmerregelung § 19 UStG / § 15 EStG) werden erhoben bzw. ausgewiesen, soweit anwendbar. Keine Gewährleistung; Teile der Inhalte wurden KI-gestützt erstellt (§ 276, § 305c BGB).</li>
+        <li id="legalPoint1">1. All sales are final & Eigenverantwortung: Nach deiner Kaufbestätigung abgeschlossene Aufträge sind verbindlich; die Nutzung erfolgt auf eigene Verantwortung (§ 311 Abs. 1, § 312g Abs. 2 Nr. 1 BGB). Unregistrierte Starterpakete müssen vom Käufer selbst aktiviert werden (§ 172 TKG).</li>
+        <li id="legalPoint2">2. Ablauf, Freigabe & kein Erfolg = keine Kosten: Die Suche beginnt, sobald wir deinen Auftrag bestätigt haben; voraussichtlicher Suchzeitraum und vereinbarte Nummernmerkmale werden vor Beginn schriftlich festgehalten, Wunschänderungen stimmen wir vorher ab (§ 311 Abs. 1, § 631 BGB). Du zahlst keine Aufwandspauschale und keine SIM-Kartenkosten, wenn innerhalb des vereinbarten Zeitraums keine passende Nummer gefunden wird. Wird eine passende Nummer gefunden, schicken wir dir zuerst Nummer, Kassenbonpreis und Gesamtbetrag; erst nach deiner Kaufbestätigung werden Aufwandspauschale fällig und die SIM gekauft – ohne Bestätigung wird nichts gekauft und es entstehen keine Kosten (§ 145, § 151 BGB).</li>
+        <li id="legalPoint3">3. Storno nach Kauf oder Suche (7 € Aufwand + Tarifkosten): Wird ein bestätigter Auftrag nach Beginn der Suche oder nach Kauf des Starterpakets storniert, fallen mindestens 7 € Aufwands-/Stornopauschale sowie die vollen Tarifkosten/Kassenbonbeträge an (§ 648 BGB, § 280 Abs. 1 BGB).</li>
+        <li id="legalPoint4">4. Nichtbezahlung & rechtliches Vorgehen: Bei ausbleibender Zahlung nach Fälligkeit tritt Verzug ein; Mahnkosten, Verzugszinsen sowie rechtliche Schritte / Inkasso gehen zulasten des Käufers (§ 280 Abs. 1, 2, § 286, § 288, § 249 BGB).</li>
+        <li id="legalPoint5">5. Steuern & KI-Hinweis: Gesetzliche Steuern (z. B. Umsatzsteuer nach UStG bzw. Kleinunternehmerregelung § 19 UStG / § 15 EStG) werden erhoben bzw. ausgewiesen, soweit anwendbar. Keine Gewährleistung; Teile der Inhalte wurden KI-gestützt erstellt (§ 276, § 305c BGB).</li>
       </ul>
       <button id="legalCloseBtn" class="btn" onclick="document.getElementById('legalModal').style.display='none'">✅ Verstanden & Schließen</button>
     </div>
@@ -415,8 +420,11 @@
     </header>
 
     <!-- Info Banner -->
-    <div class="info-box" id="infoBanner">
-      ℹ️ Hinweis: Aus familiären Gründen werden gerade keine Bestellungen angenommen – voraussichtlich bis zum 2.1.2027. (Preismodell sonst: Aufwandspauschale Level 1–5 + regulärer Tarifpreis laut Kassenbon.)
+    <div class="info-box">
+      <p id="infoBanner">ℹ️ Hinweis: Aus familiären Gründen werden gerade keine Bestellungen angenommen – voraussichtlich bis zum 2.1.2027. (Preismodell sonst: Aufwandspauschale Level 1–5 + regulärer Tarifpreis laut Kassenbon.)</p>
+      <p id="infoTerms1">✅ Du zahlst keine Aufwandspauschale, wenn innerhalb des vereinbarten Suchzeitraums keine Nummer gefunden wird, die zu deinen angegebenen Wünschen passt. Es entstehen dann auch keine SIM-Kartenkosten.</p>
+      <p id="infoTerms2">📩 Wird eine passende Nummer gefunden, schicken wir dir zuerst die Nummer, den Kassenbonpreis und den Gesamtbetrag. Erst wenn du den Kauf bestätigst, wird die Aufwandspauschale fällig und die SIM-Karte gekauft. Ohne deine Bestätigung wird nichts gekauft und es entstehen keine Kosten.</p>
+      <p id="infoTerms3">📝 Die Suche beginnt, sobald wir deinen Auftrag bestätigt haben. Der voraussichtliche Suchzeitraum und die vereinbarten Nummernmerkmale werden vor Beginn schriftlich festgehalten. Änderungen deiner Wünsche können den Zeitraum oder das passende Level beeinflussen; das stimmen wir vorher mit dir ab.</p>
     </div>
 
     <!-- Main Section: Compact Levels Grid with Direct Info -->
@@ -574,14 +582,18 @@
         cookieAcceptBtn: "✅ Akzeptieren",
         cookieDeclineBtn: "❌ Ablehnen",
         legalTitle: "⚖️ Rechtlicher Hinweis & Haftungsausschluss",
-        legalPoint1: "1. All sales are final & Eigenverantwortung: Abgeschlossene Aufträge sind verbindlich; die Nutzung erfolgt auf eigene Verantwortung (§ 311 Abs. 1, § 312g Abs. 2 Nr. 1 BGB). Unregistrierte Starterpakete müssen vom Käufer selbst aktiviert werden (§ 172 TKG).",
-        legalPoint2: "2. Storno nach Kauf oder Suche (7 € Aufwand + Tarifkosten): Wird ein Auftrag nach Beginn der Suche oder nach Kauf des Starterpakets storniert, fallen mindestens 7 € Aufwands-/Stornopauschale sowie die vollen Tarifkosten/Kassenbonbeträge an (§ 648 BGB, § 280 Abs. 1 BGB).",
-        legalPoint3: "3. Nichtbezahlung & rechtliches Vorgehen: Bei ausbleibender Zahlung nach Fälligkeit tritt Verzug ein; Mahnkosten, Verzugszinsen sowie rechtliche Schritte / Inkasso gehen zulasten des Käufers (§ 280 Abs. 1, 2, § 286, § 288, § 249 BGB).",
-        legalPoint4: "4. Steuern & KI-Hinweis: Gesetzliche Steuern (z. B. Umsatzsteuer nach UStG bzw. Kleinunternehmerregelung § 19 UStG / § 15 EStG) werden erhoben bzw. ausgewiesen, soweit anwendbar. Keine Gewährleistung; Teile der Inhalte wurden KI-gestützt erstellt (§ 276, § 305c BGB).",
+        legalPoint1: "1. All sales are final & Eigenverantwortung: Nach deiner Kaufbestätigung abgeschlossene Aufträge sind verbindlich; die Nutzung erfolgt auf eigene Verantwortung (§ 311 Abs. 1, § 312g Abs. 2 Nr. 1 BGB). Unregistrierte Starterpakete müssen vom Käufer selbst aktiviert werden (§ 172 TKG).",
+        legalPoint2: "2. Ablauf, Freigabe & kein Erfolg = keine Kosten: Die Suche beginnt, sobald wir deinen Auftrag bestätigt haben; voraussichtlicher Suchzeitraum und vereinbarte Nummernmerkmale werden vor Beginn schriftlich festgehalten, Wunschänderungen stimmen wir vorher ab (§ 311 Abs. 1, § 631 BGB). Du zahlst keine Aufwandspauschale und keine SIM-Kartenkosten, wenn innerhalb des vereinbarten Zeitraums keine passende Nummer gefunden wird. Wird eine passende Nummer gefunden, schicken wir dir zuerst Nummer, Kassenbonpreis und Gesamtbetrag; erst nach deiner Kaufbestätigung werden Aufwandspauschale fällig und die SIM gekauft – ohne Bestätigung wird nichts gekauft und es entstehen keine Kosten (§ 145, § 151 BGB).",
+        legalPoint3: "3. Storno nach Kauf oder Suche (7 € Aufwand + Tarifkosten): Wird ein bestätigter Auftrag nach Beginn der Suche oder nach Kauf des Starterpakets storniert, fallen mindestens 7 € Aufwands-/Stornopauschale sowie die vollen Tarifkosten/Kassenbonbeträge an (§ 648 BGB, § 280 Abs. 1 BGB).",
+        legalPoint4: "4. Nichtbezahlung & rechtliches Vorgehen: Bei ausbleibender Zahlung nach Fälligkeit tritt Verzug ein; Mahnkosten, Verzugszinsen sowie rechtliche Schritte / Inkasso gehen zulasten des Käufers (§ 280 Abs. 1, 2, § 286, § 288, § 249 BGB).",
+        legalPoint5: "5. Steuern & KI-Hinweis: Gesetzliche Steuern (z. B. Umsatzsteuer nach UStG bzw. Kleinunternehmerregelung § 19 UStG / § 15 EStG) werden erhoben bzw. ausgewiesen, soweit anwendbar. Keine Gewährleistung; Teile der Inhalte wurden KI-gestützt erstellt (§ 276, § 305c BGB).",
         legalCloseBtn: "✅ Verstanden & Schließen",
         headerTitle: "📱 VIP-SIM Suchservice & Concierge",
         headerSubtitle: "Wunschnummern auf Auftrag – 100 % ungeöffnet & unregistriert aus dem Einzelhandel.",
         infoBanner: "ℹ️ Hinweis: Aus familiären Gründen werden gerade keine Bestellungen angenommen – voraussichtlich bis zum 2.1.2027. (Preismodell sonst: Aufwandspauschale Level 1–5 + regulärer Tarifpreis laut Kassenbon.)",
+        infoTerms1: "✅ Du zahlst keine Aufwandspauschale, wenn innerhalb des vereinbarten Suchzeitraums keine Nummer gefunden wird, die zu deinen angegebenen Wünschen passt. Es entstehen dann auch keine SIM-Kartenkosten.",
+        infoTerms2: "📩 Wird eine passende Nummer gefunden, schicken wir dir zuerst die Nummer, den Kassenbonpreis und den Gesamtbetrag. Erst wenn du den Kauf bestätigst, wird die Aufwandspauschale fällig und die SIM-Karte gekauft. Ohne deine Bestätigung wird nichts gekauft und es entstehen keine Kosten.",
+        infoTerms3: "📝 Die Suche beginnt, sobald wir deinen Auftrag bestätigt haben. Der voraussichtliche Suchzeitraum und die vereinbarten Nummernmerkmale werden vor Beginn schriftlich festgehalten. Änderungen deiner Wünsche können den Zeitraum oder das passende Level beeinflussen; das stimmen wir vorher mit dir ab.",
         levelsHeading: "🏆 Such-Levels (+ Tarifpreis)",
         lv1Title: "🥉 Level 1 – Clean",
         lv1Price: "10 € Aufwand",
@@ -634,14 +646,18 @@
         cookieAcceptBtn: "✅ Accept",
         cookieDeclineBtn: "❌ Decline",
         legalTitle: "⚖️ Legal Notice & Disclaimer",
-        legalPoint1: "1. All sales are final & personal responsibility: Completed orders are binding; use is at your own risk (§ 311 Abs. 1, § 312g Abs. 2 Nr. 1 BGB). Unregistered starter packs must be activated by the buyer (§ 172 TKG).",
-        legalPoint2: "2. Cancellation after purchase or search (€7 fee + tariff costs): If an order is cancelled after search starts or after purchasing the starter pack, at least a €7 handling/cancellation fee plus full tariff/receipt costs apply (§ 648 BGB, § 280 Abs. 1 BGB).",
-        legalPoint3: "3. Non-payment & legal action: Late payment after due date triggers default; reminder fees, statutory default interest, and legal/collection actions are borne by the buyer (§ 280 Abs. 1, 2, § 286, § 288, § 249 BGB).",
-        legalPoint4: "4. Taxes & AI notice: Applicable taxes (e.g., VAT under UStG or small-business rule § 19 UStG / § 15 EStG) apply where relevant. No warranty; parts of the content were created with AI assistance (§ 276, § 305c BGB).",
+        legalPoint1: "1. All sales are final & personal responsibility: Orders confirmed after your purchase approval are binding; use is at your own risk (§ 311 Abs. 1, § 312g Abs. 2 Nr. 1 BGB). Unregistered starter packs must be activated by the buyer (§ 172 TKG).",
+        legalPoint2: "2. Process, approval & no match = no cost: Search starts once we confirm your order; estimated search period and agreed number traits are recorded in writing beforehand, and wish changes are agreed with you in advance (§ 311 Abs. 1, § 631 BGB). You pay no service fee and no SIM card cost if no matching number is found within the agreed search period. If a matching number is found, we first send you the number, receipt price, and total amount; only when you confirm the purchase do the service fee become due and the SIM get bought – without confirmation, nothing is bought and no costs arise (§ 145, § 151 BGB).",
+        legalPoint3: "3. Cancellation after purchase or search (€7 fee + tariff costs): If a confirmed order is cancelled after search starts or after purchasing the starter pack, at least a €7 handling/cancellation fee plus full tariff/receipt costs apply (§ 648 BGB, § 280 Abs. 1 BGB).",
+        legalPoint4: "4. Non-payment & legal action: Late payment after due date triggers default; reminder fees, statutory default interest, and legal/collection actions are borne by the buyer (§ 280 Abs. 1, 2, § 286, § 288, § 249 BGB).",
+        legalPoint5: "5. Taxes & AI notice: Applicable taxes (e.g., VAT under UStG or small-business rule § 19 UStG / § 15 EStG) apply where relevant. No warranty; parts of the content were created with AI assistance (§ 276, § 305c BGB).",
         legalCloseBtn: "✅ Understood & Close",
         headerTitle: "📱 VIP-SIM Search Service & Concierge",
         headerSubtitle: "Custom phone numbers on request – 100% sealed & unregistered retail starter packs.",
         infoBanner: "ℹ️ Notice: Due to family reasons, no orders are currently being accepted – expected until Jan 2, 2027 (2.1.2027). (Standard pricing: Service fee Level 1–5 + regular tariff price on receipt.)",
+        infoTerms1: "✅ You pay no service fee if no number matching your specified wishes is found within the agreed search period. No SIM card costs are incurred either.",
+        infoTerms2: "📩 If a matching number is found, we first send you the number, the receipt price, and the total amount. Only when you confirm the purchase does the service fee become due and the SIM card get bought. Without your confirmation, nothing is bought and no costs are incurred.",
+        infoTerms3: "📝 The search begins as soon as we have confirmed your order. The estimated search period and agreed number characteristics are recorded in writing before starting. Changes to your wishes may affect the timeframe or suitable level; we coordinate that with you beforehand.",
         levelsHeading: "🏆 Search Levels (+ Tariff Price)",
         lv1Title: "🥉 Level 1 – Clean",
         lv1Price: "€10 Fee",
@@ -694,14 +710,18 @@
         cookieAcceptBtn: "✅ Aceptar",
         cookieDeclineBtn: "❌ Rechazar",
         legalTitle: "⚖️ Aviso Legal y Exención de Responsabilidad",
-        legalPoint1: "1. All sales are final y responsabilidad propia: Los encargos confirmados son vinculantes; el uso es bajo tu propia responsabilidad (§ 311 Abs. 1, § 312g Abs. 2 Nr. 1 BGB). La activación de tarjetas sin registrar corresponde al comprador (§ 172 TKG).",
-        legalPoint2: "2. Cancelación tras compra o búsqueda (7 € cargo + costes de tarifa): Si se cancela tras iniciar la búsqueda o comprar el paquete, se aplican al menos 7 € de gestión/cancelación más los costes de tarifa/ticket (§ 648 BGB, § 280 Abs. 1 BGB).",
-        legalPoint3: "3. Impago y vía legal: La falta de pago tras el vencimiento genera mora; gastos de reclamación, intereses de demora y acciones legales/cobro corren a cargo del comprador (§ 280 Abs. 1, 2, § 286, § 288, § 249 BGB).",
-        legalPoint4: "4. Impuestos y aviso de IA: Se aplican los impuestos legales correspondientes (p. ej. IVA según UStG o régimen de pequeños empresarios § 19 UStG / § 15 EStG). Sin garantía; partes del contenido se crearon con ayuda de IA (§ 276, § 305c BGB).",
+        legalPoint1: "1. All sales are final y responsabilidad propia: Los encargos confirmados tras tu aprobación de compra son vinculantes; el uso es bajo tu propia responsabilidad (§ 311 Abs. 1, § 312g Abs. 2 Nr. 1 BGB). La activación de tarjetas sin registrar corresponde al comprador (§ 172 TKG).",
+        legalPoint2: "2. Proceso, confirmación y sin resultado = sin costes: La búsqueda comienza en cuanto confirmamos tu encargo; el plazo estimado y las características acordadas del número se registran por escrito antes de empezar, y los cambios de deseos se acuerdan previamente contigo (§ 311 Abs. 1, § 631 BGB). No pagas tarifa de gestión ni costes de tarjeta SIM si no se encuentra un número acorde a tus deseos dentro del plazo acordado. Si se encuentra un número adecuado, primero te enviamos el número, el precio del ticket y el importe total; solo cuando confirmas la compra vence la tarifa de gestión y se compra la SIM – sin tu confirmación no se compra nada ni se generan costes (§ 145, § 151 BGB).",
+        legalPoint3: "3. Cancelación tras compra o búsqueda (7 € cargo + costes de tarifa): Si se cancela un encargo confirmado tras iniciar la búsqueda o comprar el paquete, se aplican al menos 7 € de gestión/cancelación más los costes de tarifa/ticket (§ 648 BGB, § 280 Abs. 1 BGB).",
+        legalPoint4: "4. Impago y vía legal: La falta de pago tras el vencimiento genera mora; gastos de reclamación, intereses de demora y acciones legales/cobro corren a cargo del comprador (§ 280 Abs. 1, 2, § 286, § 288, § 249 BGB).",
+        legalPoint5: "5. Impuestos y aviso de IA: Se aplican los impuestos legales correspondientes (p. ej. IVA según UStG o régimen de pequeños empresarios § 19 UStG / § 15 EStG). Sin garantía; partes del contenido se crearon con ayuda de IA (§ 276, § 305c BGB).",
         legalCloseBtn: "✅ Entendido y Cerrar",
         headerTitle: "📱 Servicio de Búsqueda VIP-SIM y Concierge",
         headerSubtitle: "Números personalizados por encargo – 100 % sellados y sin registrar en tiendas.",
         infoBanner: "ℹ️ Aviso: Por motivos familiares no se aceptan pedidos actualmente – previsiblemente hasta el 2.1.2027. (Precios habituales: Tarifa de gestión Nivel 1–5 + precio normal de tarifa según ticket.)",
+        infoTerms1: "✅ No pagas ninguna tarifa de gestión si dentro del plazo de búsqueda acordado no se encuentra un número que se ajuste a tus deseos indicados. Tampoco se generan costes de tarjeta SIM.",
+        infoTerms2: "📩 Si se encuentra un número adecuado, primero te enviamos el número, el precio del ticket y el importe total. Solo cuando confirmas la compra vence la tarifa de gestión y se compra la tarjeta SIM. Sin tu confirmación no se compra nada y no se generan costes.",
+        infoTerms3: "📝 La búsqueda comienza en cuanto confirmamos tu encargo. El plazo estimado de búsqueda y las características acordadas del número se registran por escrito antes de comenzar. Los cambios en tus deseos pueden influir en el plazo o en el nivel correspondiente; lo acordamos contigo previamente.",
         levelsHeading: "🏆 Niveles de Búsqueda (+ Precio Tarifa)",
         lv1Title: "🥉 Nivel 1 – Clean",
         lv1Price: "10 € Gestión",
@@ -744,7 +764,7 @@
         feedbackHeading: "💬 Comentarios y Sugerencias",
         feedbackText: "¿Has encontrado errores o tienes ideas para nuevas funciones? ¡Háznoslo saber!",
         fbFallbackText: "¿No se muestra el formulario?",
-        fbFallbackLink: "Abrir directamente en Google Forms",
+        fbFallbackLink: "Abrir directamente in Google Forms",
         footerPowered: "⚡ Powered by VIP-SIM Concierge — Alojado en GitHub Pages",
         footerDisclaimerText: "Uso bajo su propio riesgo. Sin garantía."
       }
@@ -797,8 +817,8 @@
       const t = translations[lang];
       const textIds = [
         "cookieTitle", "cookieText", "cookieAcceptBtn", "cookieDeclineBtn",
-        "legalTitle", "legalPoint1", "legalPoint2", "legalPoint3", "legalPoint4", "legalCloseBtn",
-        "headerTitle", "headerSubtitle", "infoBanner", "levelsHeading",
+        "legalTitle", "legalPoint1", "legalPoint2", "legalPoint3", "legalPoint4", "legalPoint5", "legalCloseBtn",
+        "headerTitle", "headerSubtitle", "infoBanner", "infoTerms1", "infoTerms2", "infoTerms3", "levelsHeading",
         "lv1Title", "lv1Price", "lv1Tariff", "lv1Info", "lv1Ex",
         "lv2Title", "lv2Price", "lv2Tariff", "lv2Info", "lv2Ex",
         "lv3Title", "lv3Price", "lv3Tariff", "lv3Info", "lv3Ex",
